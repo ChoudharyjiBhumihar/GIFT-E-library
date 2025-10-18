@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Library Management System</title>
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <header>
+    <h2>📚 Library Management System - Student Dashboard</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <ul>
+        <li><button onclick="showSection('searchBooks')">🔍 Search Books</button></li>
+        <li><button onclick="showSection('issuedBooks')">📘 Issued Books</button></li>
+        <li><button onclick="showSection('returnBooks')">📗 Return Books</button></li>
+        <li><button onclick="showSection('viewFines')">💰 View Fines</button></li>
+        <li><button onclick="showSection('viewProfile')">👤 View Profile</button></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <!-- Search Books -->
+      <section id="searchBooks" class="section">
+        <h3>Search Books</h3>
+        <input type="text" id="searchInput" placeholder="Enter book name or author">
+        <button onclick="searchBooks()">Search</button>
+        <div id="searchResults"></div>
+      </section>
+
+      <!-- Issued Books -->
+      <section id="issuedBooks" class="section hidden">
+        <h3>Issued Books</h3>
+        <table id="issuedTable">
+          <thead>
+            <tr><th>Book Name</th><th>Issue Date</th><th>Due Date</th></tr>
+          </thead>
+          <tbody>
+            <!-- Data will load from database -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Return Books -->
+      <section id="returnBooks" class="section hidden">
+        <h3>Return Books</h3>
+        <input type="text" id="returnBookName" placeholder="Enter book name to return">
+        <button onclick="returnBook()">Return</button>
+        <p id="returnMessage"></p>
+      </section>
+
+      <!-- View Fines -->
+      <section id="viewFines" class="section hidden">
+        <h3>View Fines</h3>
+        <table id="finesTable">
+          <thead>
+            <tr><th>Book</th><th>Fine Amount</th></tr>
+          </thead>
+          <tbody>
+            <!-- Data will load from database -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- View Profile -->
+      <section id="viewProfile" class="section hidden">
+        <h3>Student Profile</h3>
+        <div id="profileDetails">
+          <!-- Data will load dynamically from DB -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="student.js"></script>
+</body>
+</html>

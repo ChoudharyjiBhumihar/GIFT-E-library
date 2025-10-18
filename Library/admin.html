@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Library Management System</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h2>📘 Library Management System - Admin Dashboard</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><button onclick="showSection('viewBooks')">📚 View Books</button></li>
+        <li><button onclick="showSection('addBook')">➕ Add New Book</button></li>
+        <li><button onclick="showSection('registerStudent')">🧑‍🎓 Register Student</button></li>
+        <li><button onclick="showSection('issueBook')">📘 Issue Book</button></li>
+        <li><button onclick="showSection('returnBook')">📗 Return Book</button></li>
+        <li><button onclick="showSection('manageFines')">💰 Manage Fines</button></li>
+        <li><button onclick="showSection('viewStudents')">👥 View Students</button></li>
+        <li><button onclick="showSection('bookQuantity')">📦 Book Quantity</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- View Books -->
+      <section id="viewBooks" class="section">
+        <h3>View Books</h3>
+        <table id="bookTable">
+          <thead>
+            <tr><th>Book Name</th><th>Author</th><th>Subject</th><th>Quantity</th></tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic Data -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Add Book -->
+      <section id="addBook" class="section hidden">
+        <h3>Add New Book</h3>
+        <input type="text" id="bookName" placeholder="Book Name">
+        <input type="text" id="author" placeholder="Author">
+        <input type="text" id="subject" placeholder="Subject">
+        <input type="number" id="quantity" placeholder="Quantity">
+        <button onclick="addBook()">Add Book</button>
+        <p id="addMsg"></p>
+      </section>
+
+      <!-- Register Student -->
+      <section id="registerStudent" class="section hidden">
+        <h3>Register New Student</h3>
+        <input type="text" id="studentName" placeholder="Full Name">
+        <input type="email" id="studentEmail" placeholder="Email">
+        <input type="text" id="studentId" placeholder="Student ID">
+        <button onclick="registerStudent()">Register</button>
+        <p id="studentMsg"></p>
+      </section>
+
+      <!-- Issue Book -->
+      <section id="issueBook" class="section hidden">
+        <h3>Issue Book</h3>
+        <input type="text" id="issueStudentId" placeholder="Student ID">
+        <input type="text" id="issueBookName" placeholder="Book Name">
+        <button onclick="issueBook()">Issue</button>
+        <p id="issueMsg"></p>
+      </section>
+
+      <!-- Return Book -->
+      <section id="returnBook" class="section hidden">
+        <h3>Return Book</h3>
+        <input type="text" id="returnStudentId" placeholder="Student ID">
+        <input type="text" id="returnBookName" placeholder="Book Name">
+        <button onclick="returnBook()">Return</button>
+        <p id="returnMsg"></p>
+      </section>
+
+      <!-- Manage Fines -->
+      <section id="manageFines" class="section hidden">
+        <h3>Manage Fines</h3>
+        <table id="fineTable">
+          <thead>
+            <tr><th>Student ID</th><th>Book</th><th>Fine Amount</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- View Students -->
+      <section id="viewStudents" class="section hidden">
+        <h3>Registered Students</h3>
+        <table id="studentTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Book Quantity -->
+      <section id="bookQuantity" class="section hidden">
+        <h3>Book Quantity by Subject</h3>
+        <table id="quantityTable">
+          <thead>
+            <tr><th>Subject</th><th>Total Books</th></tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
